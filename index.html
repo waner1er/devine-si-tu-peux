@@ -161,7 +161,7 @@ function pause(on) {
 let tap = 0;
 function carte(ok) {
   if (Date.now() - tap < 350) return; tap = Date.now();   // évite les doubles appuis
-  G.vues.push({i: G.pile.shift(), ok});
+  G.vues.push({i: G.pile.shift(), ok, vu: ok});
   if (ok) { note(784, .1); note(1175, .16, 'sine', .08); } else note(220, .15, 'triangle');
   G.pile.length ? maj() : finTour(false);
 }
@@ -224,7 +224,7 @@ const ECRANS = {
   bilan: () => { const n = G.vues.filter(v => v.ok).length; return `
     <p>${G.fini ? 'Temps écoulé !' : 'Plus de cartes dans la pile !'}</p>
     <div><div class="geant">${n}</div><h2>carte${s(n)} trouvée${s(n)}</h2></div>
-    <div class="panneau"><p style="margin-bottom:12px">Une erreur ? Touche la carte pour corriger.</p><ul class="liste">${G.vues.map((v, k) => `<li><button data-a="corrige" data-v="${k}" aria-pressed="${v.ok}"><span>${esc(G.cartes[v.i].w)}</span><em>${v.ok ? 'Trouvée' : 'Ratée'}</em></button></li>`).join('')}</ul></div>
+    <div class="panneau"><p style="margin-bottom:12px">Touche un mot pour l'annuler. Les mots ratés restent cachés : touche une carte ratée seulement si elle a été trouvée.</p><ul class="liste">${G.vues.map((v, k) => `<li><button data-a="corrige" data-v="${k}" aria-pressed="${v.ok}"><span>${v.ok || v.vu ? esc(G.cartes[v.i].w) : 'Mot caché'}</span><em>${v.ok ? 'Trouvée' : 'Ratée'}</em></button></li>`).join('')}</ul></div>
     <div class="bas"><button class="go" data-a="valider">Valider</button></div>`; },
   manche: () => `
     <p>Toutes les cartes sont trouvées</p><h1>Fin de la manche ${G.manche + 1}</h1>${scores()}
@@ -254,7 +254,7 @@ const ACTIONS = {
   accueil: () => { accueil = true; maj(); },
   pause: () => pause(true), continuer: () => pause(false),
   trouve: () => carte(true), passer: () => carte(false),
-  corrige: b => { const v = G.vues[b.dataset.v]; v.ok = !v.ok; maj(false); }
+  corrige: b => { const v = G.vues[b.dataset.v]; v.ok = !v.ok; v.vu = true; maj(false); }
 };
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b) return;
