@@ -3,50 +3,88 @@
 <head>
 <meta charset="utf-8">
 <title>Devine si tu peux !</title>
-<meta name="claude:search" content="Jeu de devinettes en équipes pour jouer en famille sur un téléphone. L'application tire les cartes, gère le chronomètre, les trois manches (décrire, un seul mot, mimer) et les scores. Décor violet et orange. Jeu d'ambiance, mots à faire deviner, mimes, français.">
+<meta name="claude:search" content="Jeu de devinettes en équipes pour jouer en famille sur un téléphone. L'application tire les cartes, gère le chronomètre, les trois manches (décrire, un seul mot, mimer) et les scores. Décor de fête foraine de nuit, petits monstres mascottes, sablier et bombe. Jeu d'ambiance, mots à faire deviner, mimes, français.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#5b31c4">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap">
+<meta name="theme-color" content="#24124f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@500;700;800&display=swap">
 <style>
-:root{color-scheme:light;--v:#5b31c4;--o:#ff8a1f;--d:#24124f;--y:#ffe27a;--bg:var(--v);--ink:#fff}
+/* Idée : une fête foraine la nuit. Couleur de l'équipe en fond, jaune ampoule en accent, contours épais façon autocollant. */
+:root{color-scheme:light;--v:#5b31c4;--o:#ff8a1f;--d:#24124f;--y:#ffd93b;--bg:var(--v);--ink:#fff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Poppins,ui-rounded,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
-main{min-height:100vh;min-height:100dvh;max-width:560px;margin:auto;padding:18px;display:flex;flex-direction:column;gap:16px}
-h1,h2,p{margin:0}h1{font-size:44px;font-weight:800;line-height:1.05}h2{font-size:32px;font-weight:800;line-height:1.1}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Poppins,ui-rounded,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip;transition:background .5s}
+main{position:relative;min-height:100vh;min-height:100dvh;max-width:560px;margin:auto;padding:18px;display:flex;flex-direction:column;gap:16px}
+h1,h2,.go,.jeu button,.temps,.geant,.carte strong,legend,.pts{font-family:"Lilita One",Poppins,system-ui,sans-serif;font-weight:400}
+h1,h2,p{margin:0}h1{font-size:46px;line-height:1.02;text-shadow:0 4px 0 rgba(36,18,79,.45)}h2{font-size:32px;line-height:1.1}
 button,input{font:inherit;color:inherit}
 button{border:0;cursor:pointer;touch-action:manipulation;min-height:48px;border-radius:16px;padding:10px 18px;font-weight:700;background:#fff;color:var(--d)}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid var(--y);outline-offset:2px}
-.go{background:var(--y);min-height:68px;font-size:22px;box-shadow:0 5px 0 var(--d);width:100%}.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--d)}
+.go{background:var(--y);min-height:68px;font-size:25px;border:4px solid var(--d);box-shadow:0 6px 0 var(--d);width:100%}.go:active,.jeu button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d)}
 .lien{background:none;color:inherit;text-decoration:underline;font-weight:500}
-.panneau{background:#fff;color:var(--d);border-radius:24px;padding:18px;box-shadow:0 6px 0 var(--d)}
+.panneau{position:relative;background:#fff;color:var(--d);border:4px solid var(--d);border-radius:26px;padding:18px;box-shadow:0 7px 0 var(--d)}
 .bas{margin-top:auto;display:grid;gap:12px}
-fieldset{border:0;margin:0 0 16px;padding:0}legend{font-weight:700;padding:0 0 6px}
+fieldset{border:0;margin:0 0 16px;padding:0}legend{font-size:21px;padding:0 0 6px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
-.seg button{background:#ece6fb;padding:8px 4px;font-size:16px}.seg button[aria-pressed=true]{background:var(--v);color:#fff}
-.eq{display:flex;gap:8px;margin-bottom:8px}.eq i{flex:none;width:14px;border-radius:7px}
+.seg button{background:#ece6fb;padding:8px 4px;font-size:16px}.seg button[aria-pressed=true]{background:var(--v);color:#fff;box-shadow:inset 0 -4px 0 var(--d)}
+.eq{display:flex;gap:8px;margin-bottom:8px;align-items:center}.eq svg{flex:none;width:46px;height:46px}
 .eq input{flex:1;width:100%;min-height:48px;border:2px solid #cfc3f0;border-radius:14px;padding:6px 12px;background:#fff}
 .eq button{flex:none;width:48px;padding:0;background:#ece6fb}
 .coche{display:flex;gap:12px;align-items:center;min-height:44px}.coche input{width:24px;height:24px;accent-color:var(--v);flex:none}
-.haut{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.temps{font-size:64px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.barre{height:14px;border-radius:7px;background:rgba(0,0,0,.25);overflow:hidden}.barre i{display:block;height:100%;background:var(--y)}
-.vite .temps{animation:p .5s infinite alternate}@keyframes p{to{transform:scale(1.12)}}
-.carte{flex:1;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px}
-.carte strong{font-size:clamp(30px,10vw,46px);font-weight:800;line-height:1.12;overflow-wrap:break-word;max-width:100%}
-.carte span{background:var(--y);border-radius:12px;padding:4px 14px;font-size:15px}
-.jeu{display:grid;grid-template-columns:2fr 3fr;gap:12px}.jeu .seul{grid-column:1/-1}.jeu button{min-height:92px;font-size:21px;box-shadow:0 5px 0 var(--d)}
-.jeu .ok{background:#1f9d55;color:#fff;background:#157a40}
+table{width:100%;border-collapse:collapse}th,td{padding:8px 4px;text-align:center;border-bottom:2px solid #ece6fb}th:first-child,td:first-child{text-align:left;overflow-wrap:anywhere}td:last-child{font-weight:800;font-size:22px}tr:last-child td{border:0}
+td svg{width:34px;height:34px;vertical-align:middle;margin-right:6px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}details li{margin-bottom:8px}ol{padding-left:22px;margin:0}
+/* décor */
+#decor{position:fixed;inset:0;overflow:hidden;pointer-events:none;color:var(--ink)}
+#decor .rayons{position:absolute;left:50%;top:38%;width:220vmax;height:220vmax;margin:-110vmax;background:repeating-conic-gradient(rgba(255,255,255,.09) 0 9deg,transparent 9deg 18deg);animation:tourne 90s linear infinite}
+#decor .foire{position:absolute;left:50%;bottom:0;width:max(100%,640px);transform:translateX(-50%)}
+#decor .et{position:absolute;color:#fff3b0;animation:brille 2.6s infinite alternate ease-in-out}
+#decor .roue{transform-origin:440px 118px;animation:tourne 40s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}@keyframes brille{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.1)}}
+/* accueil */
+.titre{text-align:center;padding-top:34px}.titre h1{font-size:clamp(52px,16.5vw,82px);line-height:.92;transform:rotate(-3deg)}
+.titre h1 span{display:block}.titre h1 span+span{color:var(--y);font-size:.72em}
+.guirlande{position:absolute;left:0;top:0;width:100%;height:50px}.guirlande circle{animation:brille 1s infinite alternate}
+.troupe{display:flex;justify-content:center;gap:10px;margin-bottom:-26px}.troupe svg{width:92px;height:92px;animation:saute 1.5s infinite ease-in-out}.troupe svg:nth-child(2){animation-delay:.25s}.troupe svg:nth-child(3){animation-delay:.5s}.troupe svg:nth-child(4){animation-delay:.75s}
+@keyframes saute{50%{transform:translateY(-9px) rotate(3deg)}}
+.heros{display:flex;align-items:center;gap:14px}.heros svg{flex:none;width:112px;height:112px;animation:saute 1.5s infinite ease-in-out}
+.regle{display:flex;gap:14px;align-items:center}.regle b{flex:none;font-size:54px;line-height:1}
+.entre>*{animation:entre .45s backwards cubic-bezier(.3,1.5,.6,1)}.entre>:nth-child(2){animation-delay:.07s}.entre>:nth-child(3){animation-delay:.14s}.entre>:nth-child(4){animation-delay:.21s}.entre>:nth-child(5){animation-delay:.28s}
+@keyframes entre{from{opacity:0;transform:translateY(30px) scale(.95)}}
+/* jeu */
+.haut{display:flex;align-items:center;gap:12px}.haut .infos{margin-left:auto;text-align:right}
+.objet{flex:none;width:84px;height:112px}.objet svg{width:100%;height:100%;overflow:visible}
+.objet .bombe{display:none}.vite .objet .sablier{display:none}.vite .objet .bombe{display:block;animation:tremble .12s infinite}
+.bientot .sablier{animation:tremble .25s infinite}@keyframes tremble{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-2px)}}
+.temps{font-size:72px;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 4px 0 rgba(36,18,79,.45)}
+.vite .temps{animation:p .25s infinite alternate}@keyframes p{to{transform:scale(1.18)}}
+.alerte{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 70px 18px #e3173e;opacity:0}.vite .alerte{animation:alerte .5s infinite alternate}@keyframes alerte{to{opacity:.95}}
+.carte{flex:1;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:18px;animation:tire .35s cubic-bezier(.3,1.5,.6,1)}
+@keyframes tire{from{transform:translateY(60px) rotate(-7deg) scale(.8);opacity:0}}
+.carte i{font-style:normal;font-size:88px;line-height:1.1}
+.carte strong{font-size:clamp(34px,11.5vw,54px);line-height:1.06;overflow-wrap:break-word;max-width:100%}
+.carte span{background:var(--y);border-radius:12px;padding:3px 14px;font-size:15px;font-weight:700}
+.carte::before,.carte::after{content:"★";position:absolute;font-size:26px;color:var(--o)}.carte::before{left:14px;top:6px}.carte::after{right:14px;bottom:6px;color:var(--v)}
+.jeu{display:grid;grid-template-columns:2fr 3fr;gap:12px}.jeu .seul{grid-column:1/-1}.jeu button{min-height:88px;font-size:25px;border:4px solid var(--d);box-shadow:0 6px 0 var(--d)}
+.jeu .ok{background:#157a40;color:#fff}
+.serie{position:absolute;top:-20px;left:50%;transform:translateX(-50%) rotate(-3deg);background:#d3222f!important;color:#fff;white-space:nowrap;border:3px solid var(--d)}
+/* bilan */
 .liste{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .liste button{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left;background:#eee9f7}
 .liste button[aria-pressed=true]{background:#157a40;color:#fff}.liste em{font-style:normal;flex:none}
-table{width:100%;border-collapse:collapse}th,td{padding:10px 4px;text-align:center;border-bottom:2px solid #ece6fb}th:first-child,td:first-child{text-align:left;overflow-wrap:anywhere}td:last-child{font-weight:800;font-size:22px}tr:last-child td{border:0}
-summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}details li{margin-bottom:8px}ol{padding-left:22px;margin:0}
-.geant{font-size:96px;font-weight:800;line-height:1}
-@media(max-height:620px){.temps{font-size:46px}.carte{min-height:150px}.jeu button{min-height:68px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.geant{font-size:104px;line-height:.9;text-shadow:0 6px 0 rgba(36,18,79,.45)}
+#boum{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#ff8a1f;animation:flash 1.5s forwards}
+#boum svg{width:min(96vw,560px);animation:boum .5s cubic-bezier(.2,1.8,.5,1)}
+@keyframes boum{from{transform:scale(.1) rotate(-25deg)}}@keyframes flash{0%{background:#fff}15%{background:#ff8a1f}80%{opacity:1}to{opacity:0}}
+.bout{position:fixed;z-index:8;pointer-events:none;font-size:26px;animation:vole var(--t,1s) forwards ease-out}@keyframes vole{to{transform:translate(var(--x),var(--h)) rotate(var(--r));opacity:0}}
+/* fin */
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:8px}.podium div{flex:1;max-width:130px;text-align:center}
+.podium svg{width:92px;height:92px;margin-bottom:-8px}.podium div:first-child svg{animation:saute .8s infinite}
+.podium .pts{display:grid;place-items:center;font-size:38px;border:4px solid var(--d);border-radius:16px 16px 0 0;background:#fff;color:var(--d)}.podium div:first-child{order:0}.podium div:first-child .pts{background:var(--y)}
+@media(max-height:620px){.temps{font-size:54px}.objet{width:60px;height:80px}.carte{min-height:150px}.carte i{font-size:42px}.jeu button{min-height:68px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="decor" aria-hidden="true"></div>
 <main id="app"></main>
 <script>
 {
@@ -75,14 +113,46 @@ const MOTS = [
 ];
 
 const MANCHES = [
-  {nom:'Décris', regle:"Parle autant que tu veux, sans dire le mot ni un mot de la même famille."},
-  {nom:'Un seul mot', regle:"Un seul mot pour faire deviner, et une seule réponse par carte. Mauvaise réponse : on passe."},
-  {nom:'Mime', regle:"Plus un mot : seulement des gestes et des bruitages. Une seule réponse par carte."}
+  {ico:'💬', nom:'Décris', regle:"Parle autant que tu veux, sans dire le mot ni un mot de la même famille."},
+  {ico:'☝️', nom:'Un seul mot', regle:"Un seul mot pour faire deviner, et une seule réponse par carte. Mauvaise réponse : on passe."},
+  {ico:'🎭', nom:'Mime', regle:"Plus un mot : seulement des gestes et des bruitages. Une seule réponse par carte."}
 ];
 const COUL = [['#5b31c4','#fff'],['#ff8a1f','#24124f'],['#0c6f67','#fff'],['#b8154f','#fff']];
 const NOMS = ['Les Violets','Les Oranges','Les Verts','Les Roses'];
 const CLE = 'devine-si-tu-peux';
+const EMO = {'Film':'🎬','Expression':'💬','Lieu':'🗺️','Animal':'🐾','Métier':'👷','Sport et loisir':'⚽','À manger':'🍕','Objet':'📦','Jeu, série ou livre':'🎮','Situation':'🎬','Créature':'👻','Pays':'🌍','Transport':'🚀','Musique':'🎸',"À l'école":'🎒','Émotion ou état':'😜','Nature et météo':'🌈','Fête':'🎉','Vêtement':'👕','Histoire et invention':'🏰'};
+EMO.Situation = '😅';
 const app = document.getElementById('app');
+const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ---------- dessins ----------
+const N = '#24124f';
+const oeil = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${N}" stroke-width="4"/><circle cx="${x + 1.5}" cy="${y + 1}" r="${r * .5}" fill="${N}"/><circle cx="${x + r * .4}" cy="${y - r * .25}" r="${r * .18}" fill="#fff"/>`;
+const bouche = (y, w = 17) => `<path d="M${60 - w} ${y}Q60 ${y + 4} ${60 + w} ${y}Q${60 + w - 4} ${y + 19} 60 ${y + 19}Q${60 - w + 4} ${y + 19} ${60 - w} ${y}Z" fill="${N}" stroke="${N}" stroke-width="4" stroke-linejoin="round"/><path d="M${60 - w / 2} ${y + 14}Q60 ${y + 7} ${60 + w / 2} ${y + 14}Q60 ${y + 20} ${60 - w / 2} ${y + 14}Z" fill="#ff6b81"/>`;
+const CORPS = [
+  ['M60 26C88 26 100 48 100 74C100 98 90 108 60 108C30 108 20 98 20 74C20 48 32 26 60 26Z', '#a988ff', `<path d="M46 28L38 11M74 28L82 11" stroke="${N}" stroke-width="5" stroke-linecap="round"/><circle cx="38" cy="10" r="6" fill="#ffd93b" stroke="${N}" stroke-width="4"/><circle cx="82" cy="10" r="6" fill="#ffd93b" stroke="${N}" stroke-width="4"/>`, oeil(60, 56, 18) + bouche(80)],
+  ['M36 34Q22 26 22 8Q38 12 46 28H74Q82 12 98 8Q98 26 84 34Q100 42 100 62V90Q100 108 82 108H38Q20 108 20 90V62Q20 42 36 34Z', '#ff9d3c', '', oeil(44, 58, 12) + oeil(76, 58, 12) + bouche(78, 20) + '<path d="M48 80l5 8 5-7zM62 81l5 7 5-8z" fill="#fff"/>'],
+  ['M60 14C80 14 84 34 88 52C92 66 104 74 104 90C104 104 90 108 60 108C30 108 16 104 16 90C16 74 28 66 32 52C36 34 40 14 60 14Z', '#3fcf8e', '<circle cx="30" cy="92" r="6" fill="#1c9a62"/><circle cx="92" cy="94" r="5" fill="#1c9a62"/>', oeil(60, 34, 9) + oeil(45, 56, 10) + oeil(75, 56, 10) + bouche(76)],
+  ['M60 10L70 24L86 17L89 34L106 38L98 54L110 67L96 77L99 95L81 95L72 109L60 98L48 109L39 95L21 95L24 77L10 67L22 54L14 38L31 34L34 17L50 24Z', '#ff7fb0', '<ellipse cx="34" cy="74" rx="7" ry="4" fill="#ff4d88"/><ellipse cx="86" cy="74" rx="7" ry="4" fill="#ff4d88"/>', oeil(46, 54, 12) + oeil(74, 54, 12) + bouche(72, 13)]
+];
+const monstre = (i, roi) => { const [p, c, avant, face] = CORPS[i]; return `<svg viewBox="-4 ${roi ? -26 : -2} 128 ${roi ? 142 : 118}" aria-hidden="true"><path d="${p}" fill="#fff" stroke="#fff" stroke-width="15" stroke-linejoin="round"/>${avant}<path d="${p}" fill="${c}" stroke="${N}" stroke-width="5" stroke-linejoin="round"/>${i > 1 ? avant : ''}${face}${roi ? `<path d="M34 14L30 -20L48 -4L60 -24L72 -4L90 -20L86 14Z" fill="#ffd93b" stroke="${N}" stroke-width="5" stroke-linejoin="round"/>` : ''}</svg>`; };
+const VERRE = 'M26 18H94C94 58 67 64 67 80C67 96 94 102 94 142H26C26 102 53 96 53 80C53 64 26 58 26 18Z';
+const SABLIER = `<svg class="sablier" viewBox="0 0 120 160" aria-hidden="true"><defs><clipPath id="verre"><path d="${VERRE}"/></clipPath></defs><path d="${VERRE}" fill="#e6f6ff"/><g clip-path="url(#verre)"><rect id="sHaut" x="20" width="80" fill="#ffc21f"/><path id="sBas" fill="#ffc21f"/><rect id="sFil" x="58" y="76" width="4" height="66" fill="#ffc21f"/></g><path d="${VERRE}" fill="none" stroke="${N}" stroke-width="6"/><path d="M36 28C37 46 46 52 51 60" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="12" y="4" width="96" height="17" rx="8" fill="#ff5d5d" stroke="${N}" stroke-width="5"/><rect x="12" y="139" width="96" height="17" rx="8" fill="#ff5d5d" stroke="${N}" stroke-width="5"/></svg>`;
+const BOMBE = `<svg class="bombe" viewBox="0 0 120 160" aria-hidden="true"><path id="meche" d="M72 52C74 24 108 38 104 8" fill="none" stroke="#fff3b0" stroke-width="7" stroke-linecap="round"/><rect x="56" y="46" width="30" height="20" rx="5" transform="rotate(14 71 56)" fill="#8a7fb0" stroke="${N}" stroke-width="5"/><circle cx="58" cy="104" r="46" fill="#33235f" stroke="#fff" stroke-width="5"/><path d="M28 92Q32 74 48 69" fill="none" stroke="#8a7fb0" stroke-width="7" stroke-linecap="round"/>${oeil(44, 100, 10)}${oeil(74, 100, 10)}<path d="M48 126Q59 116 70 126" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><g id="etincelle"><path d="M0-17L4-5L16-7L7 2L13 14L1 7L-9 15L-6 3L-17-3L-4-5Z" fill="#ffd93b" stroke="#e3173e" stroke-width="4"/></g></svg>`;
+const BOUM = `<svg viewBox="0 0 400 320"><path d="M200 8L232 74L304 26L296 104L388 98L326 158L394 208L304 212L322 292L240 246L200 314L164 246L78 296L98 214L6 212L74 160L10 98L104 104L96 28L168 74Z" fill="#e3173e" stroke="${N}" stroke-width="9" stroke-linejoin="round"/><path d="M200 62L222 104L270 76L264 124L322 124L282 160L324 194L266 198L276 244L226 214L200 260L174 214L122 246L134 198L76 194L118 160L78 122L136 124L130 76L178 104Z" fill="#ffd93b"/><text x="200" y="183" text-anchor="middle" font-family="Lilita One,Poppins,sans-serif" font-size="64" fill="${N}" transform="rotate(-6 200 160)">BOUM !</text></svg>`;
+const GUIRLANDE = `<svg class="guirlande" viewBox="0 0 400 50" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M-10 2Q95 48 200 10Q305 48 410 2" fill="none" stroke="${N}" stroke-width="3"/>${[[18, 14], [55, 24], [95, 28], [135, 24], [172, 17], [228, 17], [265, 24], [305, 28], [345, 24], [382, 14]].map(([x, y], i) => `<circle cx="${x}" cy="${y + 7}" r="8" fill="${['#ffd93b', '#ff7fb0', '#7fe3ff'][i % 3]}" stroke="${N}" stroke-width="3" style="animation-delay:${i % 3 * .33}s"/>`).join('')}</svg>`;
+document.getElementById('decor').innerHTML = '<div class="rayons"></div>' + [[1, 3], [95, 4], [15, 31], [94, 38], [4, 55], [90, 63], [96, 24], [2, 21], [10, 76], [82, 82]].map(([x, y], i) => `<span class="et" style="left:${x}%;top:${y}%;font-size:${14 + i * 7 % 17}px;animation-delay:${i * .37 % 2}s">★</span>`).join('') +
+  `<svg class="foire" viewBox="0 0 640 230"><g fill="${N}" opacity=".34"><g class="roue"><circle cx="440" cy="118" r="76" fill="none" stroke="${N}" stroke-width="7"/>${[...Array(8)].map((_, i) => `<g transform="rotate(${i * 45} 440 118)"><path d="M440 118V42" stroke="${N}" stroke-width="4"/><circle cx="440" cy="40" r="11"/></g>`).join('')}</g><path d="M434 118L402 230H478L446 118Z"/><path d="M218 74Q206 112 146 132V146Q158 158 170 146Q182 158 194 146Q206 158 218 146Q230 158 242 146Q254 158 266 146Q278 158 290 146V132Q230 112 218 74Z"/><path d="M156 156H280V230H238Q234 188 218 172Q202 188 198 230H156Z"/><path d="M216 78V40L246 50L220 60V78Z"/><path d="M0 200Q150 160 320 196T640 190V230H0Z"/></g></svg>`;
+
+function pluie(sym, n, x, y, force = 1) {
+  if (calme) return;
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement('span'), a = Math.random() * 6.28, d = (80 + Math.random() * 190) * force;
+    b.className = 'bout'; b.textContent = sym[i % sym.length];
+    b.style.cssText = `left:${x}px;top:${y}px;--x:${Math.cos(a) * d}px;--h:${Math.sin(a) * d}px;--r:${Math.random() * 720 - 360}deg;--t:${.7 + Math.random() * .7 * force}s`;
+    b.onanimationend = () => b.remove(); document.body.append(b);
+  }
+}
 
 const lire = k => { try { return JSON.parse(localStorage.getItem(CLE + k)); } catch { return null; } };
 const ecrire = (k, v) => { try { localStorage.setItem(CLE + k, JSON.stringify(v)); } catch {} };
@@ -92,7 +162,7 @@ const s = n => n > 1 ? 's' : '';
 
 let cfg = {noms: NOMS.slice(0, 2), nb: 40, niveau: 'mix', duree: 30, passe1: false, son: true, ...lire('-cfg')};
 let G = lire('-partie');            // partie en cours
-let accueil = true, boucle = 0, dernier = 0, bip = 0, verrou = null;
+let accueil = true, boucle = 0, dernier = 0, prochainTic = 0, tac = false, serie = 0, ecran = '', verrou = null;
 if (G?.phase === 'jeu') G.pause = true;
 
 // ---------- son, vibration, écran allumé ----------
@@ -106,6 +176,24 @@ function note(f, d = .12, type = 'sine', t = 0, v = .25) {
     o.connect(g).connect(ac.destination); o.start(q); o.stop(q + d);
   } catch {}
 }
+const bruit = (d, f, v) => {            // souffle filtré : explosion, coup de caisse
+  if (!cfg.son || !ac) return;
+  try {
+    const n = ac.sampleRate * d, buf = ac.createBuffer(1, n, ac.sampleRate), x = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2;
+    const o = ac.createBufferSource(), l = ac.createBiquadFilter(), g = ac.createGain();
+    o.buffer = buf; l.type = 'lowpass'; l.frequency.setValueAtTime(f, ac.currentTime); l.frequency.exponentialRampToValueAtTime(60, ac.currentTime + d); g.gain.value = v;
+    o.connect(l).connect(g).connect(ac.destination); o.start();
+  } catch {}
+};
+const SON = {
+  gong: (t = 0, v = 1) => [[110, 3.2, .3], [163, 2.7, .2], [221, 2.3, .17], [301, 1.7, .12], [397, 1.2, .08], [523, .7, .06]].forEach(([f, d, a]) => note(f, d, 'sine', t, a * v)),
+  tic: haut => { note(haut ? 1900 : 1350, .045, 'square', 0, .16); note(haut ? 950 : 675, .05, 'triangle', 0, .3); },
+  boum: () => { bruit(1.4, 2600, .9); note(70, .9, 'sine', 0, .6); note(45, 1.2, 'triangle', 0, .5); SON.gong(.35); },
+  trouve: n => [0, 4, 7].forEach((d, i) => note(523 * 2 ** ((d + Math.min(n, 8)) / 12), .14, 'triangle', i * .06, .3)),
+  passe: () => [420, 340, 260].forEach((f, i) => note(f, .1, 'triangle', i * .07, .28)),
+  fanfare: () => [[523, 0], [523, .15], [523, .3], [659, .45], [523, .7], [659, .85], [784, 1]].forEach(([f, t]) => { note(f, .3, 'triangle', t, .3); note(f / 2, .3, 'square', t, .06); })
+};
 const eveil = async on => { try { if (on) verrou = await navigator.wakeLock.request('screen'); else { await verrou?.release(); verrou = null; } } catch {} };
 
 // ---------- tirage ----------
@@ -135,24 +223,31 @@ function nouvelle() {
 
 // ---------- tour de jeu ----------
 function lancer() {
-  G.vues = []; G.reste = G.duree * 1000; G.phase = 'jeu'; G.pause = false; bip = 0;
-  note(660); eveil(true); maj(); chrono();
+  G.vues = []; G.reste = G.duree * 1000; G.phase = 'jeu'; G.pause = false; serie = 0;
+  SON.gong(); eveil(true); maj(); chrono();
 }
 function chrono() {
-  clearInterval(boucle); dernier = Date.now();
+  clearInterval(boucle); dernier = Date.now(); prochainTic = Math.min(10000, G.reste);
   boucle = setInterval(() => {
     const t = Date.now(); G.reste -= t - dernier; dernier = t;
     if (G.reste <= 0) return finTour(true);
-    const sec = Math.ceil(G.reste / 1000);
-    if (sec <= 5 && sec !== bip) { bip = sec; note(880, .08, 'square', 0, .12); }
+    if (G.reste <= prochainTic) {       // tic-tac de plus en plus rapide sur les 10 dernières secondes
+      SON.tic(tac = !tac); prochainTic = G.reste - (G.reste > 5000 ? 1000 : G.reste > 2000 ? 500 : 250);
+    }
     afficherTemps();
   }, 100);
 }
 function afficherTemps() {
   const t = document.getElementById('temps'); if (!t) return;
   t.textContent = Math.ceil(G.reste / 1000);
-  document.getElementById('jauge').style.width = G.reste / G.duree / 10 + '%';
-  document.getElementById('zone').classList.toggle('vite', G.reste <= 5000);
+  const f = Math.max(0, Math.min(1, G.reste / G.duree / 1000)), id = i => document.getElementById(i), z = id('zone').classList;
+  const h = 78 - 50 * f, b = 140 - 46 * (1 - f);        // niveaux de sable
+  id('sHaut').setAttribute('y', h); id('sHaut').setAttribute('height', 80 - h);
+  id('sBas').setAttribute('d', `M20 144V${b + 8}Q60 ${b - 12} 100 ${b + 8}V144Z`);
+  id('sFil').style.opacity = G.pause ? 0 : 1;
+  z.toggle('bientot', G.reste <= 10000); z.toggle('vite', G.reste <= 5000);
+  const m = id('meche'), L = m.getTotalLength(), k = Math.min(1, G.reste / 5000) * L, p = m.getPointAtLength(k);
+  m.setAttribute('stroke-dasharray', `${k} 999`); id('etincelle').setAttribute('transform', `translate(${p.x} ${p.y})`);
 }
 function pause(on) {
   if (G?.phase !== 'jeu' || G.pause === on) return;
@@ -162,16 +257,18 @@ let tap = 0;
 function carte(ok) {
   if (Date.now() - tap < 350) return; tap = Date.now();   // évite les doubles appuis
   G.vues.push({i: G.pile.shift(), ok, vu: ok});
-  if (ok) { note(784, .1); note(1175, .16, 'sine', .08); } else note(220, .15, 'triangle');
+  if (ok) { serie++; SON.trouve(serie); pluie(['⭐', '✨', '🎉'], 12, innerWidth * .65, innerHeight * .9, .8); } else { serie = 0; SON.passe(); }
   G.pile.length ? maj() : finTour(false);
 }
 function finTour(temps) {
   clearInterval(boucle); eveil(false);
   if (temps) {
     if (G.pile.length) G.vues.push({i: G.pile.shift(), ok: false});
-    note(200, .7, 'sawtooth', 0, .3); note(150, .7, 'sawtooth', .12, .3);
+    SON.boum();
+    if (!calme) { const b = document.createElement('div'); b.id = 'boum'; b.innerHTML = BOUM; document.body.append(b); setTimeout(() => b.remove(), 1500); }
     try { navigator.vibrate?.([300, 100, 300]); } catch {}
   }
+  else SON.gong();
   G.fini = temps; G.phase = 'bilan'; tap = Date.now(); maj();
 }
 function valider() {
@@ -180,59 +277,61 @@ function valider() {
   G.pile = melange([...G.pile, ...G.vues.filter(v => !v.ok).map(v => v.i)]);
   G.vues = []; G.tour = (G.tour + 1) % G.equipes.length;
   G.phase = G.pile.length ? 'pret' : G.manche < 2 ? 'manche' : 'fin';
-  if (G.phase === 'fin') [523, 659, 784, 1047].forEach((f, i) => note(f, .3, 'triangle', i * .15));
+  if (G.phase === 'manche') SON.gong();
   maj();
+  if (G.phase === 'fin') { SON.fanfare(); [0, 500, 1000, 1600].forEach(t => setTimeout(() => pluie(['🎉', '⭐', '🎊', '🎈', '✨'], 26, innerWidth * (.2 + Math.random() * .6), innerHeight * .35, 1.7), t)); }
 }
 function mancheSuivante() { G.manche++; G.pile = melange(G.cartes.map((_, i) => i)); G.phase = 'pret'; maj(); }
 
 // ---------- écrans ----------
 const total = e => e.pts.reduce((a, b) => a + b, 0);
 const seg = (cle, choix) => `<div class="seg">${choix.map(([v, t]) => `<button type="button" id="${cle}-${v}" data-a="opt" data-k="${cle}" data-v="${v}" aria-pressed="${String(cfg[cle]) === String(v)}">${t}</button>`).join('')}</div>`;
-const scores = () => `<div class="panneau"><table><thead><tr><th>Équipe</th><th>1</th><th>2</th><th>3</th><th>Total</th></tr></thead><tbody>${[...G.equipes].sort((a, b) => total(b) - total(a)).map(e => `<tr><td>${esc(e.nom)}</td>${e.pts.map((p, i) => `<td>${i > G.manche ? '–' : p}</td>`).join('')}<td>${total(e)}</td></tr>`).join('')}</tbody></table></div>`;
+const scores = () => `<div class="panneau"><table><thead><tr><th>Équipe</th><th>1</th><th>2</th><th>3</th><th>Total</th></tr></thead><tbody>${[...G.equipes].sort((a, b) => total(b) - total(a)).map(e => `<tr><td>${monstre(G.equipes.indexOf(e))}${esc(e.nom)}</td>${e.pts.map((p, i) => `<td>${i > G.manche ? '–' : p}</td>`).join('')}<td>${total(e)}</td></tr>`).join('')}</tbody></table></div>`;
 
 const ECRANS = {
   accueil: () => `
-    <h1>Devine si tu peux !</h1>
+    <div class="titre">${GUIRLANDE}<h1><span>Devine</span><span>si tu peux !</span></h1></div>
     ${G && G.phase !== 'fin' ? `<button class="go" data-a="reprendre">Reprendre la partie</button>` : ''}
+    <div class="troupe">${cfg.noms.map((_, i) => monstre(i)).join('')}</div>
     <div class="panneau">
       <fieldset><legend>Équipes</legend>
-        ${cfg.noms.map((n, i) => `<div class="eq"><i style="background:${COUL[i][0]}"></i><input id="nom-${i}" data-n="${i}" maxlength="22" autocomplete="off" aria-label="Nom de l'équipe ${i + 1}" value="${esc(n)}">${cfg.noms.length > 2 ? `<button type="button" data-a="moins" data-v="${i}" aria-label="Retirer l'équipe ${i + 1}">✕</button>` : ''}</div>`).join('')}
+        ${cfg.noms.map((n, i) => `<div class="eq">${monstre(i)}<input id="nom-${i}" data-n="${i}" maxlength="22" autocomplete="off" aria-label="Nom de l'équipe ${i + 1}" value="${esc(n)}">${cfg.noms.length > 2 ? `<button type="button" data-a="moins" data-v="${i}" aria-label="Retirer l'équipe ${i + 1}">✕</button>` : ''}</div>`).join('')}
         ${cfg.noms.length < 4 ? '<button type="button" data-a="plus" style="background:#ece6fb;width:100%">Ajouter une équipe</button>' : ''}
       </fieldset>
       <fieldset><legend>Nombre de cartes</legend>${seg('nb', [[20, '20'], [30, '30'], [40, '40'], [50, '50']])}</fieldset>
-      <fieldset><legend>Niveau des mots</legend>${seg('niveau', [['facile', 'Facile'], ['mix', 'Mélangé'], ['dur', 'Difficile']])}</fieldset>
+      <fieldset><legend>Niveau des mots</legend>${seg('niveau', [['facile', '🐣 Facile'], ['mix', 'Mélangé'], ['dur', '🔥 Dur']])}</fieldset>
       <fieldset><legend>Durée d'un tour</legend>${seg('duree', [[30, '30 s'], [45, '45 s'], [60, '60 s']])}</fieldset>
       <label class="coche"><input type="checkbox" id="passe1" data-c="passe1" ${cfg.passe1 ? 'checked' : ''}>Autoriser à passer dès la manche 1</label>
       <label class="coche"><input type="checkbox" id="son" data-c="son" ${cfg.son ? 'checked' : ''}>Sons</label>
     </div>
-    <button class="go" data-a="nouvelle">Tirer ${cfg.nb} cartes et jouer</button>
+    <button class="go" data-a="nouvelle">🎪 Tirer ${cfg.nb} cartes !</button>
     <details class="panneau"><summary>Règles du jeu</summary><ol>${MANCHES.map(m => `<li><b>${m.nom}.</b> ${m.regle}</li>`).join('')}</ol><p style="margin-top:10px">Les mêmes cartes servent aux trois manches. Chaque carte trouvée vaut 1 point. Une carte passée revient dans la pile pour l'équipe suivante. La manche finit quand toutes les cartes sont trouvées.</p></details>`,
   pret: () => `
     <p>Manche ${G.manche + 1} sur 3, ${G.pile.length} carte${s(G.pile.length)} à trouver</p>
-    <h1>${esc(G.equipes[G.tour].nom)}</h1>
-    <p>Donnez le téléphone à celui qui fait deviner.</p>
-    <div class="panneau"><h2>${MANCHES[G.manche].nom}</h2><p style="margin-top:8px">${MANCHES[G.manche].regle}</p></div>
+    <div class="heros">${monstre(G.tour)}<div><h1>${esc(G.equipes[G.tour].nom)}</h1><p style="margin-top:8px">Donnez le téléphone à celui qui fait deviner.</p></div></div>
+    <div class="panneau regle"><b>${MANCHES[G.manche].ico}</b><div><h2>${MANCHES[G.manche].nom}</h2><p style="margin-top:4px">${MANCHES[G.manche].regle}</p></div></div>
     ${scores()}
-    <div class="bas"><button class="go" data-a="lancer">Lancer le chrono (${G.duree} s)</button><button class="lien" data-a="accueil">Retour à l'accueil</button></div>`,
+    <div class="bas"><button class="go" data-a="lancer">⏳ Lancer le chrono</button><button class="lien" data-a="accueil">Retour à l'accueil</button></div>`,
   jeu: () => {
     const c = G.cartes[G.pile[0]], passe = G.manche > 0 || G.passe1;
-    return `<div id="zone" style="display:grid;gap:12px"><div class="haut"><div class="temps" id="temps" role="timer"></div><div style="text-align:right"><b>${MANCHES[G.manche].nom}</b><br>${G.vues.filter(v => v.ok).length} trouvée${s(G.vues.filter(v => v.ok).length)}, reste ${G.pile.length}</div>${G.pause ? '' : '<button data-a="pause">Pause</button>'}</div><div class="barre"><i id="jauge"></i></div></div>
-    ${G.pause ? `<div class="panneau carte"><strong>Pause</strong>Le mot est caché.</div><div class="bas"><button class="go" data-a="continuer">Continuer</button><button class="lien" data-a="accueil">Retour à l'accueil</button></div>`
-    : `<div class="panneau carte"><span>${esc(c.c)}</span><strong>${esc(c.w)}</strong></div>
-    <div class="jeu">${passe ? '<button data-a="passer">Passer</button>' : ''}<button class="ok${passe ? '' : ' seul'}" data-a="trouve">Trouvé !</button></div>`}`;
+    const n = G.vues.filter(v => v.ok).length;
+    return `<div id="zone"><div class="alerte"></div><div class="haut"><div class="objet">${SABLIER}${BOMBE}</div><div class="temps" id="temps" role="timer"></div><div class="infos"><b>${MANCHES[G.manche].ico} ${MANCHES[G.manche].nom}</b><br>⭐ ${n} / reste ${G.pile.length}${G.pause ? '' : '<br><button data-a="pause" aria-label="Pause">Pause</button>'}</div></div></div>
+    ${G.pause ? `<div class="panneau carte"><i>😴</i><strong>Pause</strong>Le mot est caché.</div><div class="bas"><button class="go" data-a="continuer">Continuer</button><button class="lien" data-a="accueil">Retour à l'accueil</button></div>`
+    : `<div class="panneau carte">${serie > 2 ? `<span class="serie">🔥 ${serie} d'affilée !</span>` : ''}<i>${EMO[c.c]}</i><span>${esc(c.c)}</span><strong>${esc(c.w)}</strong></div>
+    <div class="jeu">${passe ? '<button data-a="passer">Passer</button>' : ''}<button class="ok${passe ? '' : ' seul'}" data-a="trouve">⭐ Trouvé !</button></div>`}`;
   },
   bilan: () => { const n = G.vues.filter(v => v.ok).length; return `
-    <p>${G.fini ? 'Temps écoulé !' : 'Plus de cartes dans la pile !'}</p>
-    <div><div class="geant">${n}</div><h2>carte${s(n)} trouvée${s(n)}</h2></div>
-    <div class="panneau"><p style="margin-bottom:12px">Touche un mot pour l'annuler. Les mots ratés restent cachés : touche une carte ratée seulement si elle a été trouvée.</p><ul class="liste">${G.vues.map((v, k) => `<li><button data-a="corrige" data-v="${k}" aria-pressed="${v.ok}"><span>${v.ok || v.vu ? esc(G.cartes[v.i].w) : 'Mot caché'}</span><em>${v.ok ? 'Trouvée' : 'Ratée'}</em></button></li>`).join('')}</ul></div>
+    <p>${G.fini ? '💥 Temps écoulé !' : '🎉 Plus de cartes dans la pile !'}</p>
+    <div class="heros">${monstre(G.tour)}<div><div class="geant">${n}</div><h2>carte${s(n)} trouvée${s(n)}</h2></div></div>
+    <div class="panneau"><p style="margin-bottom:12px">Touche un mot pour l'annuler. Les mots ratés restent cachés : touche une carte ratée seulement si elle a été trouvée.</p><ul class="liste">${G.vues.map((v, k) => `<li><button data-a="corrige" data-v="${k}" aria-pressed="${v.ok}"><span>${v.ok || v.vu ? EMO[G.cartes[v.i].c] + ' ' + esc(G.cartes[v.i].w) : '🔒 Mot caché'}</span><em>${v.ok ? 'Trouvée' : 'Ratée'}</em></button></li>`).join('')}</ul></div>
     <div class="bas"><button class="go" data-a="valider">Valider</button></div>`; },
   manche: () => `
     <p>Toutes les cartes sont trouvées</p><h1>Fin de la manche ${G.manche + 1}</h1>${scores()}
-    <div class="panneau"><p>Manche ${G.manche + 2}, avec les mêmes cartes :</p><h2>${MANCHES[G.manche + 1].nom}</h2><p style="margin-top:8px">${MANCHES[G.manche + 1].regle}</p></div>
+    <div class="panneau"><p>Manche ${G.manche + 2}, avec les mêmes cartes :</p><h2>${MANCHES[G.manche + 1].ico} ${MANCHES[G.manche + 1].nom}</h2><p style="margin-top:8px">${MANCHES[G.manche + 1].regle}</p></div>
     <div class="bas"><button class="go" data-a="suite">Manche suivante</button></div>`,
   fin: () => { const m = Math.max(...G.equipes.map(total)), g = G.equipes.filter(e => total(e) === m); return `
-    <p>Fin de la partie</p><h1>${g.length > 1 ? 'Égalité !' : 'Victoire : ' + esc(g[0].nom) + ' !'}</h1>
-    <p>${g.length > 1 ? g.map(e => esc(e.nom)).join(' et ') + ' : ' : ''}${m} points</p>${scores()}
+    <p>Fin de la partie</p><h1>${g.length > 1 ? 'Égalité !' : 'Victoire !<br>' + esc(g[0].nom)}</h1>
+    <p>${g.length > 1 ? g.map(e => esc(e.nom)).join(' et ') + ' : ' : ''}${m} points</p><div class="podium">${[...G.equipes].sort((a, b) => total(b) - total(a)).map(e => `<div>${monstre(G.equipes.indexOf(e), total(e) === m)}<div class="pts" style="height:${60 + 90 * total(e) / (m || 1)}px">${total(e)}</div></div>`).join('')}</div>${scores()}
     <div class="bas"><button class="go" data-a="nouvelle">Rejouer avec d'autres cartes</button><button class="lien" data-a="accueil">Changer les réglages</button></div>`; }
 };
 
@@ -242,7 +341,7 @@ function maj(haut = true) {
   const t = ph === 'accueil' || ph === 'manche' ? 0 : ph === 'fin' ? G.equipes.indexOf(G.equipes.reduce((a, b) => total(b) > total(a) ? b : a)) : G.tour;
   document.documentElement.style.setProperty('--bg', COUL[t][0]);
   document.documentElement.style.setProperty('--ink', COUL[t][1]);
-  app.innerHTML = ECRANS[ph](); if (ph === 'jeu') afficherTemps(); if (haut) scrollTo(0, 0);
+  app.innerHTML = ECRANS[ph](); app.className = ph !== ecran && ph !== 'jeu' ? 'entre' : ''; ecran = ph; if (ph === 'jeu') afficherTemps(); if (haut) scrollTo(0, 0);
 }
 
 const ACTIONS = {
