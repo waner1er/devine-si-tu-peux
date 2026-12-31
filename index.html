@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Devine si tu peux !</title>
+<meta name="claude:search" content="Jeu de devinettes en équipes pour jouer en famille sur un téléphone. L'application tire les cartes, gère le chronomètre, les trois manches (décrire, un seul mot, mimer) et les scores. Décor violet et orange. Jeu d'ambiance, mots à faire deviner, mimes, français.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5b31c4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--v:#5b31c4;--o:#ff8a1f;--d:#24124f;--y:#ffe27a;--bg:var(--v);--ink:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Poppins,ui-rounded,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+main{min-height:100vh;min-height:100dvh;max-width:560px;margin:auto;padding:18px;display:flex;flex-direction:column;gap:16px}
+h1,h2,p{margin:0}h1{font-size:44px;font-weight:800;line-height:1.05}h2{font-size:32px;font-weight:800;line-height:1.1}
+button,input{font:inherit;color:inherit}
+button{border:0;cursor:pointer;touch-action:manipulation;min-height:48px;border-radius:16px;padding:10px 18px;font-weight:700;background:#fff;color:var(--d)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid var(--y);outline-offset:2px}
+.go{background:var(--y);min-height:68px;font-size:22px;box-shadow:0 5px 0 var(--d);width:100%}.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--d)}
+.lien{background:none;color:inherit;text-decoration:underline;font-weight:500}
+.panneau{background:#fff;color:var(--d);border-radius:24px;padding:18px;box-shadow:0 6px 0 var(--d)}
+.bas{margin-top:auto;display:grid;gap:12px}
+fieldset{border:0;margin:0 0 16px;padding:0}legend{font-weight:700;padding:0 0 6px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.seg button{background:#ece6fb;padding:8px 4px;font-size:16px}.seg button[aria-pressed=true]{background:var(--v);color:#fff}
+.eq{display:flex;gap:8px;margin-bottom:8px}.eq i{flex:none;width:14px;border-radius:7px}
+.eq input{flex:1;width:100%;min-height:48px;border:2px solid #cfc3f0;border-radius:14px;padding:6px 12px;background:#fff}
+.eq button{flex:none;width:48px;padding:0;background:#ece6fb}
+.coche{display:flex;gap:12px;align-items:center;min-height:44px}.coche input{width:24px;height:24px;accent-color:var(--v);flex:none}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.temps{font-size:64px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.barre{height:14px;border-radius:7px;background:rgba(0,0,0,.25);overflow:hidden}.barre i{display:block;height:100%;background:var(--y)}
+.vite .temps{animation:p .5s infinite alternate}@keyframes p{to{transform:scale(1.12)}}
+.carte{flex:1;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px}
+.carte strong{font-size:clamp(30px,10vw,46px);font-weight:800;line-height:1.12;overflow-wrap:break-word;max-width:100%}
+.carte span{background:var(--y);border-radius:12px;padding:4px 14px;font-size:15px}
+.jeu{display:grid;grid-template-columns:2fr 3fr;gap:12px}.jeu .seul{grid-column:1/-1}.jeu button{min-height:92px;font-size:21px;box-shadow:0 5px 0 var(--d)}
+.jeu .ok{background:#1f9d55;color:#fff;background:#157a40}
+.liste{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.liste button{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left;background:#eee9f7}
+.liste button[aria-pressed=true]{background:#157a40;color:#fff}.liste em{font-style:normal;flex:none}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 4px;text-align:center;border-bottom:2px solid #ece6fb}th:first-child,td:first-child{text-align:left;overflow-wrap:anywhere}td:last-child{font-weight:800;font-size:22px}tr:last-child td{border:0}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}details li{margin-bottom:8px}ol{padding-left:22px;margin:0}
+.geant{font-size:96px;font-weight:800;line-height:1}
+@media(max-height:620px){.temps{font-size:46px}.carte{min-height:150px}.jeu button{min-height:68px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+{
+// [thème, mots faciles, mots difficiles] : ajoute tes mots ici
+const MOTS = [
+  ["Film", ["Le Roi lion", "La Reine des neiges", "Toy Story", "Ratatouille", "Moi, moche et méchant"], ["Retour vers le futur", "Jurassic Park", "Harry Potter à l'école des sorciers", "Astérix et Obélix : Mission Cléopâtre", "Maman, j'ai raté l'avion"]],
+  ["Expression", ["Avoir un chat dans la gorge", "Donner sa langue au chat", "Il pleut des cordes"], ["Poser un lapin", "Tomber dans les pommes", "Avoir la tête dans les nuages", "Coûter les yeux de la tête", "Avoir une faim de loup", "Être une poule mouillée", "Se lever du pied gauche"]],
+  ["Lieu", ["La tour Eiffel", "Les pyramides d'Égypte", "Les Machines de l'île", "Le pôle Nord"], ["Le Mont-Saint-Michel", "La Grande Muraille de Chine", "La statue de la Liberté", "Le Colisée", "Le château de Versailles", "Le mont Blanc"]],
+  ["Animal", ["Une pieuvre", "Un kangourou", "Un hérisson", "Un flamant rose", "Une girafe", "Un escargot"], ["Un paresseux", "Un caméléon", "Un manchot", "Un moustique"]],
+  ["Métier", ["Pompier", "Dentiste", "Astronaute", "Boulanger", "Clown", "Magicien"], ["Arbitre", "Chef d'orchestre", "Facteur", "Archéologue"]],
+  ["Sport et loisir", ["Le ski", "Cache-cache", "Le skateboard", "Le trampoline", "Le ping-pong"], ["L'escalade", "Le judo", "La natation synchronisée", "La pêche à la ligne", "Le saut à la perche"]],
+  ["À manger", ["Une crêpe au chocolat", "Une barbe à papa", "Du pop-corn", "Des sushis", "Une glace à la vanille", "Un croissant"], ["Une raclette", "Des spaghettis bolognaise", "La galette des rois", "Un œuf à la coque"]],
+  ["Objet", ["Un aspirateur", "Un parapluie", "Une brosse à dents", "Une trottinette", "Un réveil", "Un toboggan", "Du papier toilette"], ["Un grille-pain", "Une télécommande", "Une tondeuse à gazon"]],
+  ["Jeu, série ou livre", ["Minecraft", "Mario Kart", "Pokémon", "Uno", "Miraculous"], ["Monopoly", "Le Petit Prince", "One Piece", "Les Simpson", "Tintin"]],
+  ["Situation", ["Prendre un selfie", "Souffler ses bougies", "Perdre une dent"], ["Rater le bus", "Marcher dans une crotte de chien", "Changer la couche d'un bébé", "Oublier son cartable", "Faire une bataille de boules de neige", "Monter une tente", "Avoir le hoquet"]],
+  ["Créature", ["Un vampire", "Une licorne", "Un dragon", "Un zombie", "Une sirène", "Un fantôme", "Un extraterrestre"], ["Un loup-garou", "Le yéti", "Un cyclope"]],
+  ["Pays", ["Le Japon", "L'Italie", "L'Espagne", "La Chine"], ["L'Égypte", "Le Brésil", "L'Australie", "Le Canada", "Le Mexique", "L'Écosse"]],
+  ["Transport", ["Un hélicoptère", "Un tracteur", "Une fusée", "Un camion-poubelle"], ["Une montgolfière", "Un sous-marin", "Un tramway", "Un pédalo", "Un téléphérique", "Un monocycle"]],
+  ["Musique", ["Une batterie", "Un violon", "Une flûte à bec", "Une guitare électrique"], ["Un accordéon", "Un karaoké", "Un triangle", "Une cornemuse", "Un concert de rock", "Une berceuse"]],
+  ["À l'école", ["La récréation", "La cantine", "Une dictée", "Lever le doigt", "La photo de classe"], ["La table de 7", "Un exposé", "Tricher à un contrôle", "Le conseil de classe", "Une sortie scolaire"]],
+  ["Émotion ou état", ["Être amoureux", "Avoir le fou rire", "Bouder", "Être très fatigué"], ["Avoir le vertige", "Être jaloux", "S'ennuyer", "Être timide", "Avoir la trouille", "Être fier de soi"]],
+  ["Nature et météo", ["Un arc-en-ciel", "Un volcan", "Un cactus", "Un orage", "Un champignon"], ["Une tornade", "Une avalanche", "Une cascade", "Le désert", "Une éclipse"]],
+  ["Fête", ["Noël", "Halloween", "Un feu d'artifice", "Un mariage", "La chasse aux œufs", "La petite souris"], ["Le carnaval", "Un poisson d'avril", "Une boum", "La fête foraine"]],
+  ["Vêtement", ["Un pyjama", "Des chaussettes trouées", "Une cravate", "Un maillot de bain", "Des tongs", "Un slip", "Une écharpe"], ["Un bonnet à pompon", "Des talons hauts", "Un imperméable"]],
+  ["Histoire et invention", ["Un chevalier", "Les dinosaures", "Un pirate", "Un château fort"], ["La découverte du feu", "Un gladiateur", "Une momie", "Le premier pas sur la Lune", "L'imprimerie", "La roue"]]
+];
+
+const MANCHES = [
+  {nom:'Décris', regle:"Parle autant que tu veux, sans dire le mot ni un mot de la même famille."},
+  {nom:'Un seul mot', regle:"Un seul mot pour faire deviner, et une seule réponse par carte. Mauvaise réponse : on passe."},
+  {nom:'Mime', regle:"Plus un mot : seulement des gestes et des bruitages. Une seule réponse par carte."}
+];
+const COUL = [['#5b31c4','#fff'],['#ff8a1f','#24124f'],['#0c6f67','#fff'],['#b8154f','#fff']];
+const NOMS = ['Les Violets','Les Oranges','Les Verts','Les Roses'];
+const CLE = 'devine-si-tu-peux';
+const app = document.getElementById('app');
+
+const lire = k => { try { return JSON.parse(localStorage.getItem(CLE + k)); } catch { return null; } };
+const ecrire = (k, v) => { try { localStorage.setItem(CLE + k, JSON.stringify(v)); } catch {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const melange = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const s = n => n > 1 ? 's' : '';
+
+let cfg = {noms: NOMS.slice(0, 2), nb: 40, niveau: 'mix', duree: 30, passe1: false, son: true, ...lire('-cfg')};
+let G = lire('-partie');            // partie en cours
+let accueil = true, boucle = 0, dernier = 0, bip = 0, verrou = null;
+if (G?.phase === 'jeu') G.pause = true;
+
+// ---------- son, vibration, écran allumé ----------
+let ac;
+function note(f, d = .12, type = 'sine', t = 0, v = .25) {
+  if (!cfg.son) return;
+  try {
+    ac ??= new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
+    const o = ac.createOscillator(), g = ac.createGain(), q = ac.currentTime + t;
+    o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, q); g.gain.exponentialRampToValueAtTime(.001, q + d);
+    o.connect(g).connect(ac.destination); o.start(q); o.stop(q + d);
+  } catch {}
+}
+const eveil = async on => { try { if (on) verrou = await navigator.wakeLock.request('screen'); else { await verrou?.release(); verrou = null; } } catch {} };
+
+// ---------- tirage ----------
+function tirer() {
+  const vus = new Set(lire('-vus') || []);
+  const prendre = (col, n) => {
+    const tous = MOTS.flatMap(m => m[col].map(w => ({w, c: m[0]})));
+    let neufs = melange(tous.filter(x => !vus.has(x.w)));
+    if (neufs.length < n) {         // plus assez de mots neufs : on complète et on repart de zéro
+      const reste = melange(tous.filter(x => vus.has(x.w)));
+      tous.forEach(x => vus.delete(x.w));
+      neufs = [...neufs, ...reste];
+    }
+    return neufs.slice(0, n);
+  };
+  const f = cfg.niveau === 'facile' ? cfg.nb : cfg.niveau === 'dur' ? 0 : cfg.nb / 2;
+  const cartes = melange([...prendre(1, f), ...prendre(2, cfg.nb - f)]);
+  cartes.forEach(x => vus.add(x.w)); ecrire('-vus', [...vus]);
+  return cartes;
+}
+function nouvelle() {
+  const cartes = tirer();
+  G = {cartes, equipes: cfg.noms.map((n, i) => ({nom: n.trim() || NOMS[i], pts: [0, 0, 0]})), manche: 0, tour: 0,
+       pile: melange(cartes.map((_, i) => i)), duree: cfg.duree, passe1: cfg.passe1, phase: 'pret'};
+  accueil = false; maj();
+}
+
+// ---------- tour de jeu ----------
+function lancer() {
+  G.vues = []; G.reste = G.duree * 1000; G.phase = 'jeu'; G.pause = false; bip = 0;
+  note(660); eveil(true); maj(); chrono();
+}
+function chrono() {
+  clearInterval(boucle); dernier = Date.now();
+  boucle = setInterval(() => {
+    const t = Date.now(); G.reste -= t - dernier; dernier = t;
+    if (G.reste <= 0) return finTour(true);
+    const sec = Math.ceil(G.reste / 1000);
+    if (sec <= 5 && sec !== bip) { bip = sec; note(880, .08, 'square', 0, .12); }
+    afficherTemps();
+  }, 100);
+}
+function afficherTemps() {
+  const t = document.getElementById('temps'); if (!t) return;
+  t.textContent = Math.ceil(G.reste / 1000);
+  document.getElementById('jauge').style.width = G.reste / G.duree / 10 + '%';
+  document.getElementById('zone').classList.toggle('vite', G.reste <= 5000);
+}
+function pause(on) {
+  if (G?.phase !== 'jeu' || G.pause === on) return;
+  G.pause = on; clearInterval(boucle); eveil(!on); maj(); if (!on) chrono();
+}
+let tap = 0;
+function carte(ok) {
+  if (Date.now() - tap < 350) return; tap = Date.now();   // évite les doubles appuis
+  G.vues.push({i: G.pile.shift(), ok});
+  if (ok) { note(784, .1); note(1175, .16, 'sine', .08); } else note(220, .15, 'triangle');
+  G.pile.length ? maj() : finTour(false);
+}
+function finTour(temps) {
+  clearInterval(boucle); eveil(false);
+  if (temps) {
+    if (G.pile.length) G.vues.push({i: G.pile.shift(), ok: false});
+    note(200, .7, 'sawtooth', 0, .3); note(150, .7, 'sawtooth', .12, .3);
+    try { navigator.vibrate?.([300, 100, 300]); } catch {}
+  }
+  G.fini = temps; G.phase = 'bilan'; tap = Date.now(); maj();
+}
+function valider() {
+  const ok = G.vues.filter(v => v.ok).length;
+  G.equipes[G.tour].pts[G.manche] += ok;
+  G.pile = melange([...G.pile, ...G.vues.filter(v => !v.ok).map(v => v.i)]);
+  G.vues = []; G.tour = (G.tour + 1) % G.equipes.length;
+  G.phase = G.pile.length ? 'pret' : G.manche < 2 ? 'manche' : 'fin';
+  if (G.phase === 'fin') [523, 659, 784, 1047].forEach((f, i) => note(f, .3, 'triangle', i * .15));
+  maj();
+}
+function mancheSuivante() { G.manche++; G.pile = melange(G.cartes.map((_, i) => i)); G.phase = 'pret'; maj(); }
+
+// ---------- écrans ----------
+const total = e => e.pts.reduce((a, b) => a + b, 0);
+const seg = (cle, choix) => `<div class="seg">${choix.map(([v, t]) => `<button type="button" id="${cle}-${v}" data-a="opt" data-k="${cle}" data-v="${v}" aria-pressed="${String(cfg[cle]) === String(v)}">${t}</button>`).join('')}</div>`;
+const scores = () => `<div class="panneau"><table><thead><tr><th>Équipe</th><th>1</th><th>2</th><th>3</th><th>Total</th></tr></thead><tbody>${[...G.equipes].sort((a, b) => total(b) - total(a)).map(e => `<tr><td>${esc(e.nom)}</td>${e.pts.map((p, i) => `<td>${i > G.manche ? '–' : p}</td>`).join('')}<td>${total(e)}</td></tr>`).join('')}</tbody></table></div>`;
+
+const ECRANS = {
+  accueil: () => `
+    <h1>Devine si tu peux !</h1>
+    ${G && G.phase !== 'fin' ? `<button class="go" data-a="reprendre">Reprendre la partie</button>` : ''}
+    <div class="panneau">
+      <fieldset><legend>Équipes</legend>
+        ${cfg.noms.map((n, i) => `<div class="eq"><i style="background:${COUL[i][0]}"></i><input id="nom-${i}" data-n="${i}" maxlength="22" autocomplete="off" aria-label="Nom de l'équipe ${i + 1}" value="${esc(n)}">${cfg.noms.length > 2 ? `<button type="button" data-a="moins" data-v="${i}" aria-label="Retirer l'équipe ${i + 1}">✕</button>` : ''}</div>`).join('')}
+        ${cfg.noms.length < 4 ? '<button type="button" data-a="plus" style="background:#ece6fb;width:100%">Ajouter une équipe</button>' : ''}
+      </fieldset>
+      <fieldset><legend>Nombre de cartes</legend>${seg('nb', [[20, '20'], [30, '30'], [40, '40'], [50, '50']])}</fieldset>
+      <fieldset><legend>Niveau des mots</legend>${seg('niveau', [['facile', 'Facile'], ['mix', 'Mélangé'], ['dur', 'Difficile']])}</fieldset>
+      <fieldset><legend>Durée d'un tour</legend>${seg('duree', [[30, '30 s'], [45, '45 s'], [60, '60 s']])}</fieldset>
+      <label class="coche"><input type="checkbox" id="passe1" data-c="passe1" ${cfg.passe1 ? 'checked' : ''}>Autoriser à passer dès la manche 1</label>
+      <label class="coche"><input type="checkbox" id="son" data-c="son" ${cfg.son ? 'checked' : ''}>Sons</label>
+    </div>
+    <button class="go" data-a="nouvelle">Tirer ${cfg.nb} cartes et jouer</button>
+    <details class="panneau"><summary>Règles du jeu</summary><ol>${MANCHES.map(m => `<li><b>${m.nom}.</b> ${m.regle}</li>`).join('')}</ol><p style="margin-top:10px">Les mêmes cartes servent aux trois manches. Chaque carte trouvée vaut 1 point. Une carte passée revient dans la pile pour l'équipe suivante. La manche finit quand toutes les cartes sont trouvées.</p></details>`,
+  pret: () => `
+    <p>Manche ${G.manche + 1} sur 3, ${G.pile.length} carte${s(G.pile.length)} à trouver</p>
+    <h1>${esc(G.equipes[G.tour].nom)}</h1>
+    <p>Donnez le téléphone à celui qui fait deviner.</p>
+    <div class="panneau"><h2>${MANCHES[G.manche].nom}</h2><p style="margin-top:8px">${MANCHES[G.manche].regle}</p></div>
+    ${scores()}
+    <div class="bas"><button class="go" data-a="lancer">Lancer le chrono (${G.duree} s)</button><button class="lien" data-a="accueil">Retour à l'accueil</button></div>`,
+  jeu: () => {
+    const c = G.cartes[G.pile[0]], passe = G.manche > 0 || G.passe1;
+    return `<div id="zone" style="display:grid;gap:12px"><div class="haut"><div class="temps" id="temps" role="timer"></div><div style="text-align:right"><b>${MANCHES[G.manche].nom}</b><br>${G.vues.filter(v => v.ok).length} trouvée${s(G.vues.filter(v => v.ok).length)}, reste ${G.pile.length}</div>${G.pause ? '' : '<button data-a="pause">Pause</button>'}</div><div class="barre"><i id="jauge"></i></div></div>
+    ${G.pause ? `<div class="panneau carte"><strong>Pause</strong>Le mot est caché.</div><div class="bas"><button class="go" data-a="continuer">Continuer</button><button class="lien" data-a="accueil">Retour à l'accueil</button></div>`
+    : `<div class="panneau carte"><span>${esc(c.c)}</span><strong>${esc(c.w)}</strong></div>
+    <div class="jeu">${passe ? '<button data-a="passer">Passer</button>' : ''}<button class="ok${passe ? '' : ' seul'}" data-a="trouve">Trouvé !</button></div>`}`;
+  },
+  bilan: () => { const n = G.vues.filter(v => v.ok).length; return `
+    <p>${G.fini ? 'Temps écoulé !' : 'Plus de cartes dans la pile !'}</p>
+    <div><div class="geant">${n}</div><h2>carte${s(n)} trouvée${s(n)}</h2></div>
+    <div class="panneau"><p style="margin-bottom:12px">Une erreur ? Touche la carte pour corriger.</p><ul class="liste">${G.vues.map((v, k) => `<li><button data-a="corrige" data-v="${k}" aria-pressed="${v.ok}"><span>${esc(G.cartes[v.i].w)}</span><em>${v.ok ? 'Trouvée' : 'Ratée'}</em></button></li>`).join('')}</ul></div>
+    <div class="bas"><button class="go" data-a="valider">Valider</button></div>`; },
+  manche: () => `
+    <p>Toutes les cartes sont trouvées</p><h1>Fin de la manche ${G.manche + 1}</h1>${scores()}
+    <div class="panneau"><p>Manche ${G.manche + 2}, avec les mêmes cartes :</p><h2>${MANCHES[G.manche + 1].nom}</h2><p style="margin-top:8px">${MANCHES[G.manche + 1].regle}</p></div>
+    <div class="bas"><button class="go" data-a="suite">Manche suivante</button></div>`,
+  fin: () => { const m = Math.max(...G.equipes.map(total)), g = G.equipes.filter(e => total(e) === m); return `
+    <p>Fin de la partie</p><h1>${g.length > 1 ? 'Égalité !' : 'Victoire : ' + esc(g[0].nom) + ' !'}</h1>
+    <p>${g.length > 1 ? g.map(e => esc(e.nom)).join(' et ') + ' : ' : ''}${m} points</p>${scores()}
+    <div class="bas"><button class="go" data-a="nouvelle">Rejouer avec d'autres cartes</button><button class="lien" data-a="accueil">Changer les réglages</button></div>`; }
+};
+
+function maj(haut = true) {
+  ecrire('-cfg', cfg); ecrire('-partie', G);
+  const ph = accueil || !G ? 'accueil' : G.phase;
+  const t = ph === 'accueil' || ph === 'manche' ? 0 : ph === 'fin' ? G.equipes.indexOf(G.equipes.reduce((a, b) => total(b) > total(a) ? b : a)) : G.tour;
+  document.documentElement.style.setProperty('--bg', COUL[t][0]);
+  document.documentElement.style.setProperty('--ink', COUL[t][1]);
+  app.innerHTML = ECRANS[ph](); if (ph === 'jeu') afficherTemps(); if (haut) scrollTo(0, 0);
+}
+
+const ACTIONS = {
+  opt: b => { const {k, v} = b.dataset; cfg[k] = k === 'niveau' ? v : +v; maj(false); document.getElementById(b.id)?.focus(); },
+  plus: () => { cfg.noms.push(NOMS.find(n => !cfg.noms.includes(n)) || 'Équipe'); maj(false); },
+  moins: b => { cfg.noms.splice(+b.dataset.v, 1); maj(false); },
+  nouvelle, lancer, valider, suite: mancheSuivante,
+  reprendre: () => { accueil = false; maj(); },
+  accueil: () => { accueil = true; maj(); },
+  pause: () => pause(true), continuer: () => pause(false),
+  trouve: () => carte(true), passer: () => carte(false),
+  corrige: b => { const v = G.vues[b.dataset.v]; v.ok = !v.ok; maj(false); }
+};
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  if (['valider', 'corrige'].includes(b.dataset.a) && Date.now() - tap < 700) return;  // appui parti juste au buzzer
+  ACTIONS[b.dataset.a](b);
+});
+app.addEventListener('input', e => {
+  const {n, c} = e.target.dataset;
+  if (n) cfg.noms[n] = e.target.value; if (c) cfg[c] = e.target.checked;
+  ecrire('-cfg', cfg);
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && !accueil) pause(true); });
+maj();
+}
+</script>
+</body>
+</html>
